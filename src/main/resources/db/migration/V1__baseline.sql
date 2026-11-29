@@ -1,0 +1,2 @@
+-- Existing schema baseline.
+-- Project started before Flyway adoption.
