@@ -61,9 +61,11 @@ public class Trade extends BaseEntity {
     )
     private Player requestedPlayer;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private TradeStatus status;
+    private TradeStatus status =
+        TradeStatus.PENDING;
 
     @Column(name = "proposed_at")
     private LocalDateTime proposedAt;

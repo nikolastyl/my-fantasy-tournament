@@ -3,8 +3,10 @@ package com.fantasy.fantasy_tournament.service.fantasy;
 import com.fantasy.fantasy_tournament.domain.fantasy.FantasyTeamPlayer;
 import com.fantasy.fantasy_tournament.domain.fantasy.Lineup;
 import com.fantasy.fantasy_tournament.domain.fantasy.LineupPlayer;
+import com.fantasy.fantasy_tournament.domain.tournament.Round;
 import com.fantasy.fantasy_tournament.repository.FantasyTeamPlayerRepository;
 import com.fantasy.fantasy_tournament.repository.LineupRepository;
+import com.fantasy.fantasy_tournament.repository.RoundRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +24,8 @@ public class LineupServiceImpl
         implements LineupService {
 
     private final LineupRepository lineupRepository;
+
+    private final RoundRepository roundRepository;
 
     private final FantasyTeamPlayerRepository
             fantasyTeamPlayerRepository;
@@ -42,18 +46,36 @@ public class LineupServiceImpl
 
         /*
          * Step 2
+         * Load round from database.
+         */
+        Round round =
+                roundRepository
+                        .findById(
+                                lineup.getRound()
+                                        .getId()
+                        )
+                        .orElseThrow(
+                                () -> new RuntimeException(
+                                        "Round not found."
+                                )
+                        );
+
+        /*
+         * Step 3
          * Apply fantasy validation rules.
          */
         lineupValidationService.validate(
-                lineup.getRound().getSeason(),
+                round.getSeason(),
                 lineup.getPlayers()
         );
 
         /*
-         * Step 3
+         * Step 4
          * Save lineup.
          */
-        return lineupRepository.save(lineup);
+        return lineupRepository.save(
+                lineup
+        );
     }
 
     private void validateRosterOwnership(

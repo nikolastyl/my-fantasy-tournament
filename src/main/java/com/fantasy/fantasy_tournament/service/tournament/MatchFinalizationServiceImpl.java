@@ -8,6 +8,11 @@ import com.fantasy.fantasy_tournament.service.fantasy.FantasyPointsCalculatorSer
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fantasy.fantasy_tournament.domain.fantasy.FantasyTeam;
+import com.fantasy.fantasy_tournament.domain.fantasy.FantasyTeamPlayer;
+import com.fantasy.fantasy_tournament.repository.FantasyTeamPlayerRepository;
+import com.fantasy.fantasy_tournament.repository.FantasyTeamRepository;
+
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -25,8 +30,11 @@ public class MatchFinalizationServiceImpl
 
     private final PlayerStatisticsRepository playerStatisticsRepository;
 
-    private final FantasyPointsCalculatorService
-            fantasyPointsCalculatorService;
+    private final FantasyPointsCalculatorService fantasyPointsCalculatorService;
+
+    private final FantasyTeamRepository fantasyTeamRepository;
+    
+    private final FantasyTeamPlayerRepository fantasyTeamPlayerRepository;
 
     @Override
     @Transactional
@@ -56,6 +64,11 @@ public class MatchFinalizationServiceImpl
          */
         playerStatisticsRepository
                 .deleteByMatch_Id(matchId);
+        /*
+        * Force DELETE execution before
+        * rebuilding statistics.
+        */
+        playerStatisticsRepository.flush();
 
         Map<Long, PlayerStatistics> statisticsMap =
                 new HashMap<>();
@@ -120,12 +133,33 @@ public class MatchFinalizationServiceImpl
                     fantasyPointsCalculatorService
                             .calculate(statistics);
 
-            statistics.setFantasyPoints(
-                    fantasyPoints
-            );
-
-            playerStatisticsRepository
-                    .save(statistics);
+                            statistics.setFantasyPoints(
+                                fantasyPoints );
+                        
+                        playerStatisticsRepository
+                                .save(statistics); 
+                        /*
+                         * Update fantasy team total points.
+                         */
+                        FantasyTeamPlayer ownership =
+                                fantasyTeamPlayerRepository
+                                        .findByPlayerIdAndLeftAtIsNull(
+                                                statistics.getPlayer()
+                                                        .getId()
+                                        )
+                                        .orElseThrow();
+                        
+                        FantasyTeam fantasyTeam =
+                                ownership.getFantasyTeam();
+                        
+                        fantasyTeam.setTotalPoints(
+                                fantasyTeam.getTotalPoints()
+                                        .add( fantasyPoints)
+                        );
+                        
+                        fantasyTeamRepository.save(
+                                fantasyTeam
+                        );
         }
 
         /*
