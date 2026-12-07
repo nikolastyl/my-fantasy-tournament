@@ -6,6 +6,7 @@ import com.fantasy.fantasy_tournament.service.tournament.MatchEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -20,6 +21,8 @@ public class MatchEventController {
     /*
      * Creates a match event.
      */
+    @PreAuthorize(
+    "hasRole('SCOREKEEPER')")
     @PostMapping("/{matchId}/events")
     public ResponseEntity<MatchEventResponse> createEvent(
             @PathVariable("matchId") Long matchId,

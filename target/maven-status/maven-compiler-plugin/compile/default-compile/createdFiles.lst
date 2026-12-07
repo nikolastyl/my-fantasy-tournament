@@ -2,16 +2,19 @@ com/fantasy/fantasy_tournament/config/bootstrap/AppDataInitializer.class
 com/fantasy/fantasy_tournament/repository/LineupPlayerRepository.class
 com/fantasy/fantasy_tournament/domain/user/Role.class
 com/fantasy/fantasy_tournament/dto/fantasy/FantasyStandingResponse.class
+com/fantasy/fantasy_tournament/dto/auth/LoginRequest.class
 com/fantasy/fantasy_tournament/dto/trade/CreateTradeRequest.class
 com/fantasy/fantasy_tournament/service/tournament/MatchService.class
 com/fantasy/fantasy_tournament/repository/TeamRepository.class
 com/fantasy/fantasy_tournament/dto/tournament/PlayerStatisticsResponse.class
 com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationServiceImpl.class
+com/fantasy/fantasy_tournament/controller/auth/AuthController.class
 com/fantasy/fantasy_tournament/domain/tournament/EventType.class
 com/fantasy/fantasy_tournament/service/tournament/RoundServiceImpl.class
 com/fantasy/fantasy_tournament/domain/tournament/MatchEvent$MatchEventBuilder.class
 com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationServiceImpl$1.class
 com/fantasy/fantasy_tournament/domain/tournament/MatchEventType.class
+com/fantasy/fantasy_tournament/dto/auth/LoginResponse.class
 com/fantasy/fantasy_tournament/repository/RoundRepository.class
 com/fantasy/fantasy_tournament/service/user/UserService.class
 com/fantasy/fantasy_tournament/repository/TransactionRepository.class
@@ -30,6 +33,7 @@ com/fantasy/fantasy_tournament/security/SecurityConfig.class
 com/fantasy/fantasy_tournament/dto/tournament/CreateMatchEventRequest.class
 com/fantasy/fantasy_tournament/service/fantasy/FantasyTeamService.class
 com/fantasy/fantasy_tournament/domain/fantasy/FantasyTeam.class
+com/fantasy/fantasy_tournament/service/security/CustomUserDetailsService.class
 com/fantasy/fantasy_tournament/domain/tournament/Player.class
 com/fantasy/fantasy_tournament/dto/fantasy/FantasyTeamResponse.class
 com/fantasy/fantasy_tournament/domain/tournament/Match$MatchBuilder.class
@@ -64,6 +68,7 @@ com/fantasy/fantasy_tournament/config/jpa/JpaAuditingConfig.class
 com/fantasy/fantasy_tournament/service/fantasy/FantasyTeamServiceImpl.class
 com/fantasy/fantasy_tournament/domain/user/User$UserBuilder.class
 com/fantasy/fantasy_tournament/exception/GlobalExceptionHandler.class
+com/fantasy/fantasy_tournament/service/security/AuthenticationService.class
 com/fantasy/fantasy_tournament/repository/LineupRepository.class
 com/fantasy/fantasy_tournament/service/fantasy/LineupValidationService.class
 com/fantasy/fantasy_tournament/domain/tournament/Player$PlayerBuilder.class
@@ -94,6 +99,7 @@ com/fantasy/fantasy_tournament/domain/tournament/MatchEvent.class
 com/fantasy/fantasy_tournament/service/trade/TradeServiceImpl.class
 com/fantasy/fantasy_tournament/domain/tournament/Round.class
 com/fantasy/fantasy_tournament/dto/tournament/MatchResponse.class
+com/fantasy/fantasy_tournament/service/security/AuthenticationServiceImpl.class
 com/fantasy/fantasy_tournament/service/tournament/TeamService.class
 com/fantasy/fantasy_tournament/repository/UserRepository.class
 com/fantasy/fantasy_tournament/domain/tournament/Match.class

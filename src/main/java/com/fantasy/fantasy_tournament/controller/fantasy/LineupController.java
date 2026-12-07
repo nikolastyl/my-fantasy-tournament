@@ -5,6 +5,7 @@ import com.fantasy.fantasy_tournament.service.fantasy.LineupService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/api/lineups")
@@ -13,6 +14,8 @@ public class LineupController {
 
     private final LineupService lineupService;
 
+    @PreAuthorize(
+        "hasRole('MANAGER')")
     @PostMapping
     public ResponseEntity<Lineup> saveLineup(
             @RequestBody Lineup lineup

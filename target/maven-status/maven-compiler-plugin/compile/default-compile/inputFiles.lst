@@ -2,6 +2,7 @@
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/bootstrap/AppDataInitializer.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/bootstrap/SeasonInitializer.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/jpa/JpaAuditingConfig.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/controller/auth/AuthController.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/controller/fantasy/FantasyTeamController.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/controller/fantasy/LineupController.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/controller/tournament/MatchController.java
@@ -32,6 +33,8 @@
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/domain/trade/TransactionType.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/domain/user/Role.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/domain/user/User.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/auth/LoginRequest.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/auth/LoginResponse.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/FantasyStandingResponse.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/FantasyTeamResponse.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/LineupPlayerRequest.java
@@ -70,6 +73,9 @@
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/fantasy/LineupValidationServiceImpl.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/season/SeasonService.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/season/SeasonServiceImpl.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/security/AuthenticationService.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/security/AuthenticationServiceImpl.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/security/CustomUserDetailsService.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/tournament/MatchEventService.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/tournament/MatchEventServiceImpl.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationService.java

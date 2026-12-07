@@ -6,6 +6,7 @@ import com.fantasy.fantasy_tournament.service.tournament.MatchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -48,6 +49,8 @@ public class MatchController {
      * Finalizes a match and generates
      * statistics and fantasy points.
      */
+    @PreAuthorize(
+        "hasRole('SCOREKEEPER')")
     @PostMapping("/{matchId}/finalize")
     public ResponseEntity<String> finalizeMatch(
             @PathVariable("matchId") Long matchId

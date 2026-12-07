@@ -6,6 +6,7 @@ import com.fantasy.fantasy_tournament.service.trade.TradeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -15,7 +16,8 @@ import java.util.List;
 public class TradeController {
 
     private final TradeService tradeService;
-
+    @PreAuthorize(
+        "hasRole('MANAGER')")
     @PostMapping
     public ResponseEntity<TradeResponse> createTrade(
             @RequestBody CreateTradeRequest request
@@ -45,7 +47,9 @@ public class TradeController {
                 tradeService.findAll()
         );
     }
-
+    
+    @PreAuthorize(
+        "hasRole('MANAGER')")
     @PostMapping("/{tradeId}/accept")
     public ResponseEntity<String> acceptTrade(
             @PathVariable Long tradeId
@@ -57,7 +61,9 @@ public class TradeController {
                 "Trade accepted successfully."
         );
     }
-
+    
+    @PreAuthorize(
+        "hasRole('MANAGER')")
     @PostMapping("/{tradeId}/reject")
     public ResponseEntity<String> rejectTrade(
             @PathVariable Long tradeId
