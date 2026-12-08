@@ -13,6 +13,7 @@ import {
   import TradesPage from "../pages/TradesPage";
   import ProfilePage from "../pages/ProfilePage";
   import MatchDetailsPage from "../pages/MatchDetailsPage";
+  import ProtectedRoute from "./ProtectedRoute";
   
   function AppRoutes() {
     return (
@@ -22,35 +23,53 @@ import {
           <Route path="/" element={<LoginPage />} />
   
           <Route element={<MainLayout />}>
-            <Route
-              path="/dashboard"
-              element={<DashboardPage />}
-            />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
   
-            <Route
-              path="/standings"
-              element={<StandingsPage />}
-            />
+          <Route
+          path="/standings"
+          element={
+            <ProtectedRoute>
+              <StandingsPage />
+            </ProtectedRoute>
+          }
+        />
   
             <Route
               path="/matches"
-              element={<MatchesPage />}
+              element={
+                <ProtectedRoute>
+                <MatchesPage />
+                </ProtectedRoute>}
             />
   
             <Route
               path="/trades"
-              element={<TradesPage />}
+              element={
+                <ProtectedRoute><TradesPage />
+                </ProtectedRoute>}
             />
   
             <Route
               path="/profile"
-              element={<ProfilePage />}
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>}
             />
           </Route>
 
           <Route
           path="/matches/:id"
-            element={<MatchDetailsPage />}
+            element={
+              <ProtectedRoute><MatchDetailsPage />
+              </ProtectedRoute>}
             />
         </Routes>
       </BrowserRouter>

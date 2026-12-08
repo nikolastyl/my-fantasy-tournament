@@ -25,6 +25,10 @@ import {
   import type {
     DashboardData,
   } from "../types/DashboardData";
+
+  import {
+    getUser
+  } from "../services/sessionService";
   
   function DashboardPage() {
   
@@ -58,6 +62,8 @@ import {
           console.error(error);
         }
       };
+
+      const user = getUser();
   
     return (
       <Stack spacing={3}>
@@ -82,7 +88,7 @@ import {
               variant="h6"
               fontWeight={700}
             >
-              Hello Nikos 👋
+              Hello {user?.role} 👋
             </Typography>
   
             <Typography

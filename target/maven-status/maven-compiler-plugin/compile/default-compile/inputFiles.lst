@@ -1,4 +1,5 @@
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/FantasyTournamentApplication.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/WebConfig.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/bootstrap/AppDataInitializer.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/bootstrap/SeasonInitializer.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/config/jpa/JpaAuditingConfig.java

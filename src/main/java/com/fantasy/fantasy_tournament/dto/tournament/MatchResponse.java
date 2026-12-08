@@ -8,7 +8,11 @@ public record MatchResponse(
 
         Long homeTeamId,
 
+        String homeTeamName,
+
         Long awayTeamId,
+
+        String awayTeamName,
 
         Integer homeScore,
 

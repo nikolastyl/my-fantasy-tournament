@@ -88,17 +88,34 @@ public class MatchServiceImpl
      * to MatchResponse DTO.
      */
     private MatchResponse toResponse(
-            Match match
-    ) {
+        Match match
+        ) {
 
         return new MatchResponse(
+
                 match.getId(),
-                match.getRound().getId(),
-                match.getHomeTeam().getId(),
-                match.getAwayTeam().getId(),
+
+                match.getRound()
+                        .getId(),
+
+                match.getHomeTeam()
+                        .getId(),
+
+                match.getHomeTeam()
+                        .getName(),
+
+                match.getAwayTeam()
+                        .getId(),
+
+                match.getAwayTeam()
+                        .getName(),
+
                 match.getHomeScore(),
+
                 match.getAwayScore(),
-                match.getStatus().name()
+
+                match.getStatus()
+                        .name()
         );
-    }
+        }
 }

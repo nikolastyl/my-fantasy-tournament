@@ -10,6 +10,7 @@ com/fantasy/fantasy_tournament/dto/tournament/PlayerStatisticsResponse.class
 com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationServiceImpl.class
 com/fantasy/fantasy_tournament/controller/auth/AuthController.class
 com/fantasy/fantasy_tournament/domain/tournament/EventType.class
+com/fantasy/fantasy_tournament/config/WebConfig.class
 com/fantasy/fantasy_tournament/service/tournament/RoundServiceImpl.class
 com/fantasy/fantasy_tournament/domain/tournament/MatchEvent$MatchEventBuilder.class
 com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationServiceImpl$1.class

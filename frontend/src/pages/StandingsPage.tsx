@@ -27,15 +27,32 @@ import {
   
     }, []);
   
-    const loadStandings = async () => {
-  
-        const data =
-        await getStandings();
-      
-      setStandings(
-        data as FantasyStanding[]
+    const loadStandings =
+      async () => {
+
+        try {
+
+          const data =
+            await getStandings();
+
+          setStandings(data);
+
+        } finally {
+
+          setLoading(false);
+        }
+      };
+
+    const [loading, setLoading] =
+      useState(true);
+    
+    if (loading) {
+      return (
+        <Typography>
+          Loading standings...
+        </Typography>
       );
-    };
+    }
   
     return (
       <Stack spacing={2}>

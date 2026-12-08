@@ -51,47 +51,62 @@ import {
       loadData();
   
     }, [id]);
+
+    const [loading, setLoading] = useState(true);
   
     const loadData =
       async () => {
+
+        try{
+
+          if (!id) {
+            return;
+          }
+    
+          try {
+    
+            const matchData =
+              await getMatch(id);
+    
+            console.log(
+              "MATCH DATA",
+              matchData
+            );
+    
+            const eventsData =
+              await getMatchEvents(id);
+    
+            console.log(
+              "EVENTS DATA",
+              eventsData
+            );
+    
+            setMatch(
+              matchData
+            );
+    
+            setEvents(
+              eventsData
+            );
+    
+          } catch (error) {
+    
+            console.error(
+              error
+            );
+          }
+        }finally{
+          setLoading(false);
+        }};
   
-        if (!id) {
-          return;
-        }
-  
-        try {
-  
-          const matchData =
-            await getMatch(id);
-  
-          console.log(
-            "MATCH DATA",
-            matchData
-          );
-  
-          const eventsData =
-            await getMatchEvents(id);
-  
-          console.log(
-            "EVENTS DATA",
-            eventsData
-          );
-  
-          setMatch(
-            matchData
-          );
-  
-          setEvents(
-            eventsData
-          );
-  
-        } catch (error) {
-  
-          console.error(
-            error
-          );
-        }
-      };
+        
+      if (loading) {
+        return (
+          <Typography>
+            Loading matches...
+          </Typography>
+        );
+      }
   
     return (
       <Stack spacing={2}>
@@ -111,7 +126,16 @@ import {
               <Typography
                 variant="h6"
               >
-                Match #{match.id}
+                <Typography
+                  variant="h5"
+                  textAlign="center"
+                  fontWeight={700}>
+                  {match.homeTeamName ??
+                    `Team ${match.homeTeamId}`}
+                  {" vs "}
+                  {match.awayTeamName ??
+                    `Team ${match.awayTeamId}`}
+                </Typography>
               </Typography>
   
               <Typography

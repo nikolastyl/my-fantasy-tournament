@@ -30,14 +30,28 @@ import {
     }, []);
   
     const loadMatches = async () => {
-  
-      const data =
+      try{const data =
         await getMatches();
   
-      setMatches(data);
+      setMatches(data);}
+      finally{ 
+        setLoading(false);
+      }
+  
+      
     };
 
     const navigate = useNavigate();
+
+    const [loading, setLoading] = useState(true);
+
+    if (loading) {
+      return (
+        <Typography>
+          Loading matches...
+        </Typography>
+      );
+    }
   
     return (
       <Stack spacing={2}>
@@ -62,15 +76,28 @@ import {
             >
             <CardContent>
   
-              <Typography>
-                Match #{match.id}
-              </Typography>
-  
-              <Typography>
-                {match.homeScore}
-                {" - "}
-                {match.awayScore}
-              </Typography>
+            <Typography
+              textAlign="center"
+              fontWeight={700}>
+              {match.homeTeamName ??
+                `Team ${match.homeTeamId}`}
+            </Typography>
+
+            <Typography
+              variant="h4"
+              textAlign="center"
+              fontWeight={700}>
+              {match.homeScore}
+              {" - "}
+              {match.awayScore}
+            </Typography>
+
+            <Typography
+              textAlign="center"
+              fontWeight={700}>
+              {match.awayTeamName ??
+                `Team ${match.awayTeamId}`}
+            </Typography>
   
               <Typography>
                 {match.status}
