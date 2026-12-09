@@ -98,6 +98,35 @@ import {
         }finally{
           setLoading(false);
         }};
+
+        const getEventIcon = (
+          eventType: string
+        ) => {
+        
+          switch (eventType) {
+        
+            case "GOAL":
+              return "⚽";
+        
+            case "ASSIST":
+              return "🎯";
+        
+            case "YELLOW_CARD":
+              return "🟨";
+        
+            case "RED_CARD":
+              return "🟥";
+        
+            case "OWN_GOAL":
+              return "🥅";
+        
+            case "SAVE":
+              return "🧤";
+        
+            default:
+              return "📌";
+          }
+        };  
   
         
       if (loading) {
@@ -169,11 +198,14 @@ import {
           >
             <CardContent>
   
-              <Typography
-                fontWeight={600}
-              >
-                {event.eventType}
-              </Typography>
+            <Typography
+              fontWeight={600}>
+              {getEventIcon(
+                event.eventType
+              )}
+              {" "}
+              {event.eventType}
+            </Typography>
   
               <Typography>
                 Player #{event.playerId}

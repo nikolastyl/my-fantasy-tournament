@@ -14,7 +14,8 @@ import {
   import ProfilePage from "../pages/ProfilePage";
   import MatchDetailsPage from "../pages/MatchDetailsPage";
   import ProtectedRoute from "./ProtectedRoute";
-  
+  import PlayerDetailsPage from "../pages/PlayerDetailsPage";
+
   function AppRoutes() {
     return (
       <BrowserRouter>
@@ -71,7 +72,18 @@ import {
               <ProtectedRoute><MatchDetailsPage />
               </ProtectedRoute>}
             />
+
+          <Route
+          path="/trades/player/:id"
+          element={
+            <ProtectedRoute>
+              <PlayerDetailsPage />
+            </ProtectedRoute>
+          }
+        />
         </Routes>
+
+        
       </BrowserRouter>
     );
   }

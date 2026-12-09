@@ -1,59 +1,99 @@
 import {
   Stack,
+  TextField,
   Typography,
 } from "@mui/material";
 
 import {
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
-import TradeCard
-  from "../components/TradeCard";
+import PlayerMarketCard
+  from "../components/PlayerMarketCard";
 
 import {
-  getTrades,
-} from "../services/tradeService";
+  getPlayerMarket,
+} from "../services/playerMarketService";
 
 import type {
-  Trade,
-} from "../types/Trade";
+  PlayerMarket,
+} from "../types/PlayerMarket";
 
+/*
+ * Trade Center screen.
+ *
+ * Displays all players and
+ * their current fantasy ownership.
+ */
 function TradesPage() {
 
-  const [trades,
-    setTrades] =
-    useState<Trade[]>([]);
+  const [players,
+    setPlayers] =
+    useState<PlayerMarket[]>([]);
+
+  const [loading,
+    setLoading] =
+    useState(true);
+
+  const [search,
+    setSearch] =
+    useState("");
 
   useEffect(() => {
 
-    loadTrades();
+    loadPlayers();
 
   }, []);
 
-  const loadTrades =
+  const loadPlayers =
     async () => {
 
-      try{const data =
-        await getTrades();
+      try {
 
-      setTrades(data);}
-       finally {
+        const data =
+          await getPlayerMarket();
 
-      setLoading(false);
-    }
-      
+        setPlayers(data);
+
+      } finally {
+
+        setLoading(false);
+      }
     };
 
-  const [loading, setLoading] = useState(true);
+  /*
+   * Filters players by
+   * first name or last name.
+   */
+  const filteredPlayers =
+    useMemo(() => {
+
+      return players.filter(
+        player => {
+
+          const fullName =
+            `${player.firstName} ${player.lastName}`
+              .toLowerCase();
+
+          return fullName.includes(
+            search.toLowerCase()
+          );
+        }
+      );
+
+    }, [players, search]);
 
   if (loading) {
+
     return (
       <Typography>
-        Loading trades...
+        Loading players...
       </Typography>
     );
   }
+
   return (
     <Stack spacing={2}>
 
@@ -64,14 +104,37 @@ function TradesPage() {
         🔄 Trade Center
       </Typography>
 
-      {trades.map(trade => (
+      <TextField
+        label="Search Player"
+        value={search}
+        onChange={event =>
+          setSearch(
+            event.target.value
+          )
+        }
+        fullWidth
+      />
 
-        <TradeCard
-          key={trade.id}
-          trade={trade}
-        />
+      {filteredPlayers.length === 0 && (
 
-      ))}
+        <Typography
+          color="text.secondary"
+        >
+          No players found.
+        </Typography>
+
+      )}
+
+      {filteredPlayers.map(
+        player => (
+
+          <PlayerMarketCard
+            key={player.playerId}
+            player={player}
+          />
+
+        )
+      )}
 
     </Stack>
   );

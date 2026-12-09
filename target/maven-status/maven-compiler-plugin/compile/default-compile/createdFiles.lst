@@ -9,6 +9,7 @@ com/fantasy/fantasy_tournament/repository/TeamRepository.class
 com/fantasy/fantasy_tournament/dto/tournament/PlayerStatisticsResponse.class
 com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationServiceImpl.class
 com/fantasy/fantasy_tournament/controller/auth/AuthController.class
+com/fantasy/fantasy_tournament/dto/tournament/PlayerMarketResponse.class
 com/fantasy/fantasy_tournament/domain/tournament/EventType.class
 com/fantasy/fantasy_tournament/config/WebConfig.class
 com/fantasy/fantasy_tournament/service/tournament/RoundServiceImpl.class
@@ -24,6 +25,7 @@ com/fantasy/fantasy_tournament/service/tournament/RoundService.class
 com/fantasy/fantasy_tournament/service/fantasy/LineupService.class
 com/fantasy/fantasy_tournament/domain/tournament/Round$RoundBuilder.class
 com/fantasy/fantasy_tournament/service/fantasy/LineupServiceImpl.class
+com/fantasy/fantasy_tournament/service/tournament/PlayerMarketService.class
 com/fantasy/fantasy_tournament/domain/fantasy/FantasyTeam$FantasyTeamBuilder.class
 com/fantasy/fantasy_tournament/FantasyTournamentApplication.class
 com/fantasy/fantasy_tournament/controller/trade/TradeController.class
@@ -81,6 +83,7 @@ com/fantasy/fantasy_tournament/repository/SeasonRepository.class
 com/fantasy/fantasy_tournament/dto/fantasy/SaveLineupRequest.class
 com/fantasy/fantasy_tournament/controller/tournament/MatchEventController.class
 com/fantasy/fantasy_tournament/domain/trade/TransactionType.class
+com/fantasy/fantasy_tournament/controller/tournament/PlayerMarketController.class
 com/fantasy/fantasy_tournament/service/tournament/MatchServiceImpl.class
 com/fantasy/fantasy_tournament/config/bootstrap/SeasonInitializer.class
 com/fantasy/fantasy_tournament/domain/season/SeasonStatus.class
@@ -91,6 +94,7 @@ com/fantasy/fantasy_tournament/repository/MatchEventRepository.class
 com/fantasy/fantasy_tournament/service/tournament/MatchEventService.class
 com/fantasy/fantasy_tournament/domain/tournament/RoundStatus.class
 com/fantasy/fantasy_tournament/service/tournament/PlayerStatisticsService.class
+com/fantasy/fantasy_tournament/service/tournament/PlayerMarketServiceImpl.class
 com/fantasy/fantasy_tournament/exception/ApiError.class
 com/fantasy/fantasy_tournament/service/fantasy/LineupValidationServiceImpl.class
 com/fantasy/fantasy_tournament/dto/trade/TradeResponse.class
