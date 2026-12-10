@@ -9,6 +9,7 @@ com/fantasy/fantasy_tournament/repository/TeamRepository.class
 com/fantasy/fantasy_tournament/dto/tournament/PlayerStatisticsResponse.class
 com/fantasy/fantasy_tournament/service/tournament/MatchFinalizationServiceImpl.class
 com/fantasy/fantasy_tournament/controller/auth/AuthController.class
+com/fantasy/fantasy_tournament/dto/fantasy/FantasyTeamPlayerResponse.class
 com/fantasy/fantasy_tournament/dto/tournament/PlayerMarketResponse.class
 com/fantasy/fantasy_tournament/domain/tournament/EventType.class
 com/fantasy/fantasy_tournament/config/WebConfig.class
@@ -82,6 +83,7 @@ com/fantasy/fantasy_tournament/domain/fantasy/Lineup$LineupBuilder.class
 com/fantasy/fantasy_tournament/repository/SeasonRepository.class
 com/fantasy/fantasy_tournament/dto/fantasy/SaveLineupRequest.class
 com/fantasy/fantasy_tournament/controller/tournament/MatchEventController.class
+com/fantasy/fantasy_tournament/dto/fantasy/AddFreeAgentRequest.class
 com/fantasy/fantasy_tournament/domain/trade/TransactionType.class
 com/fantasy/fantasy_tournament/controller/tournament/PlayerMarketController.class
 com/fantasy/fantasy_tournament/service/tournament/MatchServiceImpl.class

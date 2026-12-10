@@ -37,7 +37,9 @@
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/domain/user/User.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/auth/LoginRequest.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/auth/LoginResponse.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/AddFreeAgentRequest.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/FantasyStandingResponse.java
+/Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/FantasyTeamPlayerResponse.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/FantasyTeamResponse.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/LineupPlayerRequest.java
 /Users/nikolastyl/Documents/my-fantasy-tournament/src/main/java/com/fantasy/fantasy_tournament/dto/fantasy/LineupResponse.java
